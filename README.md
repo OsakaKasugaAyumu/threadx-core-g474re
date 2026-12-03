@@ -6,6 +6,20 @@
 
 **[打开中文阅读首页 →](https://osakakasugaayumu.github.io/threadx-core-g474re/)** · [按文件名查找](https://osakakasugaayumu.github.io/threadx-core-g474re/demo_threadx/index.html#site-file-lookup) · [查条件编译宏](https://osakakasugaayumu.github.io/threadx-core-g474re/demo_threadx/macro-index.html)
 
+## 先编出 NUCLEO-G474RE 的固件
+
+在仓库根目录打开 PowerShell，使用 **Python 3 + STM32CubeIDE 的 GNU Tools for STM32 14.3.rel1（GCC 14.3.1）**。不需要另下载 ST 板级包，也不需要导入 IDE 工程。
+
+```powershell
+# GCC 已在 PATH 或 CubeIDE 装在可识别的默认目录时，可跳过第一行。
+$env:STM32CUBEIDE_HOME = (Read-Host '输入直接包含 plugins 的 STM32CubeIDE 目录').Trim('"')
+py -3 -B .\demo_threadx\core\examples\build_g474re.py
+```
+
+看到 `PASS` 后，按输出路径找 `demo_threadx_g474re.elf/.map/.hex/.bin`。默认 BIN **14,912 字节**，向量表在 `0x08000000`。编译命令不会烧板。如果找不到 GCC，可显式加 `--gcc "编译器完整路径"`。
+
+**源码从这里点进去：** [板级链接脚本](boards/nucleo-g474re/STM32G474RETX_FLASH.ld#L4-L9) → [复位汇编](boards/nucleo-g474re/startup_stm32g474xx.s#L61) → [SystemInit](boards/nucleo-g474re/system_stm32g4xx.c#L179) → [Demo](threadx_core/demo_threadx.c#L58) → [板级 tick](boards/nucleo-g474re/board_threadx.c#L19) 与 [PendSV](threadx_core/tx_thread_schedule.S#L120)。[随代码走一遍（中文）](https://osakakasugaayumu.github.io/threadx-core-g474re/demo_threadx/core/g474re-startup.html) · [无板执行同一个 ELF（Renode）](https://osakakasugaayumu.github.io/threadx-core-g474re/demo_threadx/core/build-flash.html#simulate)。
+
 ## 选一条路线
 
 | 我想…… | 从这里开始 |

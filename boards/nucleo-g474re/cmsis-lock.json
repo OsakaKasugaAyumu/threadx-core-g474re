@@ -1,0 +1,55 @@
+{
+  "repository": "https://github.com/STMicroelectronics/x-cube-azrtos-g4",
+  "tag": "v2.0.0",
+  "commit": "20a91a2e6f37b58bb424946535c7ac9111481128",
+  "files": {
+    "cmsis/core/LICENSE.txt": {
+      "path": "Drivers/CMSIS/LICENSE.txt",
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+    },
+    "cmsis/core/cmsis_compiler.h": {
+      "path": "Drivers/CMSIS/Include/cmsis_compiler.h",
+      "sha256": "b51963d271c1571ca3463654c76aa7ea50c4eac5d0a2710df10414ac64d9e0f8"
+    },
+    "cmsis/core/cmsis_gcc.h": {
+      "path": "Drivers/CMSIS/Include/cmsis_gcc.h",
+      "sha256": "1fba3e120e5c0a439e0982bd37fae04bd033dbd14187428214462a1707c56252"
+    },
+    "cmsis/core/cmsis_version.h": {
+      "path": "Drivers/CMSIS/Include/cmsis_version.h",
+      "sha256": "1b2c47a90e9ae741c8fd4d0f323495327b25ff5d555a6c7afd6749a65ba1bb8e"
+    },
+    "cmsis/core/core_cm4.h": {
+      "path": "Drivers/CMSIS/Include/core_cm4.h",
+      "sha256": "53d609b900c262650fcaf5a48eabd0fa299c3ac4d1426eb0f20e2aab053f8abb"
+    },
+    "cmsis/core/mpu_armv7.h": {
+      "path": "Drivers/CMSIS/Include/mpu_armv7.h",
+      "sha256": "c9ad7cc99ba0481365550ae997c63cde9732d067d9ec0de28b0d6ac39280656d"
+    },
+    "cmsis/device/LICENSE.md": {
+      "path": "Drivers/CMSIS/Device/ST/STM32G4xx/LICENSE.md",
+      "sha256": "44fd163ed2e04fe99f519f1093c2c39b21d9cc9371071de902ff0c2c8c3c57dc"
+    },
+    "cmsis/device/stm32g474xx.h": {
+      "path": "Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g474xx.h",
+      "sha256": "9f556f52c193e0617bbb1bafc9efb972d1a5038e0f0168f22a34163b5df1764d"
+    },
+    "cmsis/device/stm32g4xx.h": {
+      "path": "Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h",
+      "sha256": "b5cead07741d2b382b71a7ac13285de4e29ca6b8df26d14de182233c399f0786"
+    },
+    "cmsis/device/system_stm32g4xx.h": {
+      "path": "Drivers/CMSIS/Device/ST/STM32G4xx/Include/system_stm32g4xx.h",
+      "sha256": "36304c07e9cee84064015ebd7ae517af6f466c466c1bbf5e342c57a296601db2"
+    },
+    "startup_stm32g474xx.s": {
+      "path": "Drivers/CMSIS/Device/ST/STM32G4xx/Source/Templates/gcc/startup_stm32g474xx.s",
+      "sha256": "60cbc83b0a02932442bd1c9dd0ef4961620d1f914a5de9d9c21303db4157a18e"
+    },
+    "system_stm32g4xx.c": {
+      "path": "Drivers/CMSIS/Device/ST/STM32G4xx/Source/Templates/system_stm32g4xx.c",
+      "sha256": "875f78f4a45764120e7626493e10a826cd936404c727131ffc15b4d18982b94c"
+    }
+  }
+}

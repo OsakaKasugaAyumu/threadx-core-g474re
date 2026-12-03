@@ -1,7 +1,7 @@
 ThreadX 源码来源与许可
 ========================================
 
-本说明只针对 ``main/`` 和 ``threadx_core/`` 中来自 ThreadX 的代码，包括派生文件保留的上游部分。
+本说明的 ThreadX 部分针对 ``main/`` 和 ``threadx_core/`` 中来自 ThreadX 的代码，包括派生文件保留的上游部分。
 它不为本站原创的中文导读、页面样式或本地新增内容指定许可证，也不适用于整套 ST 软件包。
 
 源码来自哪一版？
@@ -22,7 +22,7 @@ ThreadX 源码来源与许可
 
 - 历史 214 份是来源和阅读行号基线。``main/`` 在这 214 份各自的原空行显式加入一条 ``#include "autoconf.h"`` ，因此不能称为上游字节镜像。第 215 份是项目配置，不属于历史 214 份。
 - ``threadx_core/`` 以这份配置裁掉未选条件分支，保留了来源中的版权头。C2 单列编译现场仍需要的条件与定位行；并没有按 Demo 的调用覆盖删掉整组 API。`机器可读清单 <reports/core-c2/manifest.json>`_ 提供两棵树逐文件的 SHA-256。
-- 历史固定行号参考仍可查旧版本；本仓库的两棵源码树、浏览样式和导读均可离线阅读。G474RE 教程的厂商启动文件、CMSIS 和链接脚本从用户另取的 ST 软件包读取，不把整套 SDK、工具链或固件放入本仓库。
+- 历史固定行号参考仍可查旧版本；本仓库的两棵源码树、浏览样式和导读均可离线阅读。G474RE 默认使用仓库内板级文件；工具链、完整厂商 SDK 和固件不在仓库内。
 
 为什么 6.2.0 的文件头仍写着旧许可？
 -----------------------------------------------
@@ -34,3 +34,10 @@ ThreadX 源码来源与许可
 
 随附的 `英文 MIT 许可原文 <LICENSES/ThreadX-MIT.txt>`_ 逐字节取自 `官方 v6.4.1_rel 的 LICENSE.txt <https://github.com/eclipse-threadx/threadx/blob/07eac307405dbf09d409844e31c37b0649d6c074/LICENSE.txt>`_ 。6.4.1 仅是这份许可文本的出处，不是本读本的源码版本。
 依照 MIT 条款，再分发该软件的副本或其实质性部分时，须同时保留版权声明和许可声明。
+
+NUCLEO-G474RE 板级文件（不计入 215 份阅读清单）
+---------------------------------------------------
+
+- 板级启动汇编、系统 C 和 8 个头保留上游文件及版权头。来源是 `ST X-CUBE-AZRTOS-G4 v2.0.0 固定提交的 Drivers/CMSIS <https://github.com/STMicroelectronics/x-cube-azrtos-g4/tree/20a91a2e6f37b58bb424946535c7ac9111481128/Drivers/CMSIS>`_ ，不是复制该包的 Application Projects。`清单 <boards/nucleo-g474re/cmsis-lock.json>`_ 记录每个文件原路径和 SHA-256；本地副本已与该提交的 Git blob 核对。
+- Arm CMSIS-Core：`随附 Apache-2.0 文本 <boards/nucleo-g474re/cmsis/core/LICENSE.txt>`_ ；ST CMSIS Device（含 Templates 下的启动及系统文件）：`随附 Apache-2.0 文本 <boards/nucleo-g474re/cmsis/device/LICENSE.md>`_ 。原版权与许可适用于各自文件。参见 `ST 分组件说明 <https://github.com/STMicroelectronics/x-cube-azrtos-g4/blob/20a91a2e6f37b58bb424946535c7ac9111481128/LICENSE.md>`_ 。
+- ``boards/nucleo-g474re/STM32G474RETX_FLASH.ld`` 是本项目为 GNU ld 编写的板级布局，不是 ST 工程原脚本；``board_threadx.c`` 是本项目的 ThreadX 板级适配。最小 Renode 测试平台是仿真描述，不是 ST 官方板级模型，不随仓库分发 Renode。

@@ -1,0 +1,18 @@
+// Scope: execute the demo on a Cortex-M4, not a full NUCLEO board model.
+flash: Memory.MappedMemory @ sysbus 0x08000000
+    size: 0x80000
+ram: Memory.MappedMemory @ sysbus 0x20000000
+    size: 0x20000
+nvic: IRQControllers.NVIC @ sysbus 0xe000e000
+    systickFrequency: 16000000
+    priorityMask: 0xf0
+    IRQ -> cpu@0
+cpu: CPU.CortexM @ sysbus
+    cpuType: "cortex-m4"
+    nvic: nvic
+    init:
+        VectorTableOffset 0x08000000
+sysbus:
+    init:
+        // Only the HSI16/no-divider reset state used by board_threadx.c.
+        Tag <0x40021008 4> "RCC_CFGR (HSI16 selected, AHB /1)" 0x5

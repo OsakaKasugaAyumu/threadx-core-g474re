@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Windows tutorial: build the pinned NUCLEO-G474RE demo from threadx_core only.
-No programmer, old build tree, original main/ sources, network or non-stdlib modules.
+Default: only bundled board sources and the installed ST toolchain. Never programs a device.
 """
 import argparse
 from concurrent.futures import ThreadPoolExecutor
@@ -8,6 +8,9 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import os
+import shutil
+from datetime import datetime
 import struct
 import sys
 
@@ -27,26 +30,55 @@ SKIP = {'cortexm4_crt0.s', 'cortexm4_vectors.S', 'tx_initialize_low_level.S'}
 def digest(data):
     return hashlib.sha256(data).hexdigest()
 
+def find_gcc(arg):
+    # Do not search whole drives or silently choose a different compiler version.
+    candidate = arg or os.environ.get('ARM_GCC') or shutil.which('arm-none-eabi-gcc')
+    if candidate:
+        return Path(candidate).resolve(strict=True)
+    if os.environ.get('STM32CUBEIDE_HOME'):
+        ides = [Path(os.environ['STM32CUBEIDE_HOME'])]
+    else:
+        st = Path(os.environ.get('SystemDrive', 'C:') + '/ST')
+        ides = [*st.glob('STM32CubeIDE*/STM32CubeIDE'), *st.glob('STM32CubeIDE*')]
+    matches = {cc.resolve() for ide in ides for cc in ide.glob(
+        'plugins/*gnu-tools-for-stm32.14.3.rel1*/tools/bin/arm-none-eabi-gcc.exe')}
+    if len(matches) == 1:
+        return matches.pop()
+    raise ValueError('Set ARM_GCC to arm-none-eabi-gcc.exe, add it to PATH, or pass --gcc. Required: ' + COMPILER)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--gcc', type=Path, required=True, help='path to arm-none-eabi-gcc.exe')
-    ap.add_argument('--cube-root', type=Path, required=True, help='X-CUBE-AZRTOS-G4 v2.0.0 root')
-    ap.add_argument('--out', type=Path, required=True, help='new, not already existing, build directory')
+    ap.add_argument('--gcc', type=Path, help='arm-none-eabi-gcc.exe (default: ARM_GCC or PATH)')
+    ap.add_argument('--cube-root', type=Path, help='optional: compare against original external ST v2.0.0 project instead of bundled board inputs')
+    ap.add_argument('--out', type=Path, help='new output folder (default: unique folder under build/)')
     ap.add_argument('--portable', action='store_true', help='always use public diagnostic file names')
     args = ap.parse_args()
-    gcc = args.gcc.resolve(strict=True); cube = args.cube_root.resolve(strict=True)
+    gcc = find_gcc(args.gcc)
+    cube = args.cube_root.resolve(strict=True) if args.cube_root else None
     core = ROOT / 'threadx_core'; glue = ROOT / 'boards/nucleo-g474re/board_threadx.c'
     manifest = json.loads((ROOT / 'reports/core-c2/manifest.json').read_bytes())
     files = {f['name']: f['after']['sha256'] for f in manifest['files']}
     check(len(files) == 215 and {p.name for p in core.iterdir() if p.is_file()} == set(files), 'Wrong core file set')
     for name, expected in files.items():
         check(sha(core / name) == expected, 'Changed threadx_core input (including EOL): ' + name)
-    for p, expected in LOCK.items():
-        check(digest((cube / p).read_bytes().replace(b'\r\n', b'\n')) == expected, 'Wrong ST input: ' + str(p))
+    board = glue.parent
+    if cube:
+        for p, expected in LOCK.items():
+            check(digest((cube / p).read_bytes().replace(b'\r\n', b'\n')) == expected, 'Wrong ST input: ' + str(p))
+        start, system, link = (cube / p for p in (START, SYSTEM, LINK))
+        includes = [cube/'Drivers/CMSIS/Include', cube/'Drivers/CMSIS/Device/ST/STM32G4xx/Include']
+    else:
+        vendor = json.loads((board/'cmsis-lock.json').read_bytes())['files']
+        for name, meta in vendor.items():
+            check(sha(board/name) == meta['sha256'], 'Wrong CMSIS input: ' + name)
+        start, system, link = (board / n for n in ('startup_stm32g474xx.s', 'system_stm32g4xx.c', 'STM32G474RETX_FLASH.ld'))
+        includes = [board/'cmsis/core', board/'cmsis/device']
+    print('Board:', board if not cube else cube, '| linker:', link, flush=True)
     check(digest(glue.read_bytes().replace(b'\r\n', b'\n')) == 'bbc2210204899dc416f3fe4963c067f6c1881c97fd068d2153bc3e75cd583a27', 'Changed board glue')
     check(run([gcc, '-dumpmachine'], ROOT).strip() == 'arm-none-eabi' and
           run([gcc, '--version'], ROOT).splitlines()[0].endswith(COMPILER), 'Select the pinned ST GCC: ' + COMPILER)
-    out = args.out.resolve(); out.mkdir(parents=True, exist_ok=False)
+    out = (args.out or ROOT/'build'/('g474re-' + datetime.now().strftime('%Y%m%d-%H%M%S-%f'))).resolve(); out.mkdir(parents=True, exist_ok=False)
     (out / '.gitignore').write_text('*\n', encoding='ascii'); obj = out / 'obj'; obj.mkdir()
     def cmd(*argv): return run(argv, out)
     def tool(name): return gcc.with_name('arm-none-eabi-' + name + '.exe')
@@ -68,7 +100,7 @@ def main():
           all(orig[n] == (addr & ~1, 'NOTYPE', sec) for n in aliases), 'Unexpected Thumb aliases')
     inc.write_text(''.join('.type ' + n + ', %function\n' for n in aliases), encoding='ascii')
     sources = [core / n for n in sorted(files) if Path(n).suffix in {'.c', '.S', '.s'} and n not in SKIP]
-    st = [cube / START, cube / SYSTEM, glue]
+    st = [start, system, glue]
     def compile_one(p):
         if p == st[0]: flags = [*CPU, '-g', '-x', 'assembler']
         elif p.parent == core:
@@ -76,7 +108,7 @@ def main():
             if p.name == 'tx_misra.S': flags += ['-Xassembler', inc]
         else:
             flags = [*CPU, *CFLAGS, '-DSTM32G474xx', '-DUSER_VECT_TAB_ADDRESS', '-I', core,
-                     '-I', cube / 'Drivers/CMSIS/Include', '-I', cube / 'Drivers/CMSIS/Device/ST/STM32G4xx/Include', mapped]
+                     '-I', includes[0], '-I', includes[1], '-MMD', '-MF', obj / (p.name + '.d'), mapped]
         argv = [str(a) for a in [gcc, *flags, '-c', p, '-o', objfile(p)]]; cmd(*argv)
         return dict(directory=str(out), file=str(p), arguments=argv, output=str(objfile(p)))
     with ThreadPoolExecutor(max_workers=6) as pool: db = list(pool.map(compile_one, sources + st))
@@ -89,7 +121,7 @@ def main():
     check(len(members) == 194 and cmd(tool('ar'), 't', archive).splitlines() == [p.name for p in members], 'Wrong archive')
     def crt(name): return Path(cmd(gcc, *CPU, '-print-file-name=' + name).strip()).resolve(strict=True)
     elf = out / (PREFIX + '.elf'); mp = out / (PREFIX + '.map')
-    cmd(gcc, *CPU, '-nostartfiles', '-nostdlib', '-T', cube / LINK, '-Wl,--gc-sections,--no-undefined',
+    cmd(gcc, *CPU, '-nostartfiles', '-nostdlib', '-T', link, '-Wl,--gc-sections,--no-undefined',
         '-Wl,-Map=' + str(mp), crt('crti.o'), *(objfile(p) for p in st), objfile(core/'demo_threadx.c'),
         '-Wl,--start-group', archive, '-lc', '-lgcc', '-Wl,--end-group', crt('crtn.o'), '-o', elf)
     bf = out / (PREFIX + '.bin'); hx = out / (PREFIX + '.hex')
@@ -98,15 +130,39 @@ def main():
     syms = {n:int(a,16) for a,n in re.findall(r'^([0-9a-fA-F]+)\s+\w\s+(\w+)$', listing, re.M)}
     check(all(n in syms for n in ENTRIES) and not cmd(tool('nm'), '-u', elf).strip(), 'Missing ELF entry or undefined symbol')
     image = bf.read_bytes(); mem = ihex_image(hx); h = digest(image)
-    check(len(image) == 14912 and max(mem) == FLASH+len(image)-1 and
+    check(len(image) == 14912 and min(mem) == FLASH and max(mem) == FLASH+len(image)-1 and
           image == bytes(mem.get(FLASH+i, 0) for i in range(len(image))), 'HEX and BIN disagree')
     vectors = struct.unpack_from('<16I', image)
     check(vectors[0] == 0x20020000 and [vectors[i] for i in (1,14,15)] ==
           [syms[n] | 1 for n in ('Reset_Handler','PendSV_Handler','SysTick_Handler')], 'Wrong vectors')
+    table = start.read_text(encoding='utf8').split('g_pfnVectors:', 1)[1].split('.weak', 1)[0]
+    names = re.findall(r'^\s*\.word\s+(\w+)', table, re.M)
+    check(len(names) == 118 and names[-1] == 'FMAC_IRQHandler', 'Incomplete G474 vectors')
+    words = struct.unpack_from('<118I', image)
+    for i, name in enumerate(names):
+        target = 0 if name == '0' else syms[name] if i == 0 else syms[name] | 1
+        check(words[i] == target, 'Vector mismatch: ' + name)
+    check(syms['g_pfnVectors'] == FLASH and syms['PendSV_Handler'] == syms['__tx_PendSVHandler'] and
+          syms['Default_Handler'] not in (syms['SysTick_Handler'], syms['PendSV_Handler']), 'Wrong board interrupt handlers')
+    check(all(0x20000000 <= syms[f'thread_{i}_counter'] < 0x20020000 for i in range(8)), 'Missing SRAM counters')
+    check(all(n in syms for n in ('_tx_timer_system_clock', 'thread_1_messages_sent', 'thread_2_messages_received')), 'Missing demo counters')
+    segments = cmd(tool('readelf'), '-lW', elf)
+    loads = [(int(v,16), int(p,16), int(f,16), int(m,16)) for v,p,f,m in re.findall(
+        r'^\s*LOAD\s+0x\w+\s+(0x\w+)\s+(0x\w+)\s+(0x\w+)\s+(0x\w+)', segments, re.M)]
+    check(any(v == FLASH and f for v,p,f,m in loads) and any(v == 0x20000000 and f for v,p,f,m in loads), 'Missing Flash/RAM segment')
+    for v,p,f,m in loads:
+        check((FLASH <= v <= v+m <= FLASH+0x80000 or 0x20000000 <= v <= v+m <= 0x20020000) and
+              (not f or FLASH <= p < p+f <= FLASH+len(image)), 'ELF segment outside board memory')
+    (out/'segments.txt').write_text(segments, encoding='utf8')
+    entry = int(re.search(r'Entry point address:\s*(0x[0-9a-fA-F]+)', cmd(tool('readelf'), '-h', elf))[1], 16)
+    check(entry == words[1], 'ELF entry is not the reset vector')
+    map_text = mp.read_text(encoding='utf8', errors='replace')
+    check(all(n + '.o' not in map_text for n in SKIP), 'Generic startup in board map')
     expected = C5_BIN if historical else PORTABLE_BIN
     check(h == expected, 'Unrecognized flash image. Do not program. SHA-256: ' + h)
     print('PASS |', 'C5 image' if historical else 'portable image (not the C5 board run)', '| 14912 bytes | ' + h)
-    print(elf); print(bf)
+    print(f'Vectors: {len(words)} | MSP={words[0]:#010x} Reset={words[1]:#010x} PendSV={words[14]:#010x} SysTick={words[15]:#010x}')
+    print('ELF entries:', ', '.join(ENTRIES)); print(elf); print(bf)
 
 if __name__ == '__main__':
     try: main()

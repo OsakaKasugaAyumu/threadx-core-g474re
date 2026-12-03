@@ -22,7 +22,7 @@
         <p>检查已有工具，编译板级镜像；认板、备份后再决定是否写入。最后看 8 个线程的计数，而不是等串口打印。</p></div>
       <div class="route-choice"><p class="eyebrow">源码路线 · 不需要开发板</p>
         <h3><a href="demo_threadx/core/index.html">只读内核，不接板 →</a></h3>
-        <p>先读项目配置，再从 <code>tx_port.h</code> 进入临界区，沿初始栈、调度和等待队列读到内核服务。</p></div>
+        <p>先看<a href="demo_threadx/core/g474re-startup.html">G474RE 启动源码：链接脚本 → 复位 → 第一个线程</a>，再读项目配置。从 <code>tx_port.h</code> 进入临界区，沿初始栈、调度和等待队列读到内核服务。</p></div>
     </div>
     <p class="route-shortcut">已经知道文件名？<a href="demo_threadx/index.html#site-file-lookup">查 215 份文件及 Demo 使用标记</a>，或<a href="demo_threadx/macro-index.html">直接查宏</a>。</p>
   </section>
