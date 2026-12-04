@@ -41,3 +41,5 @@ NUCLEO-G474RE 板级文件（不计入 215 份阅读清单）
 - 板级启动汇编、系统 C 和 8 个头保留上游文件及版权头。来源是 `ST X-CUBE-AZRTOS-G4 v2.0.0 固定提交的 Drivers/CMSIS <https://github.com/STMicroelectronics/x-cube-azrtos-g4/tree/20a91a2e6f37b58bb424946535c7ac9111481128/Drivers/CMSIS>`_ ，不是复制该包的 Application Projects。`清单 <boards/nucleo-g474re/cmsis-lock.json>`_ 记录每个文件原路径和 SHA-256；本地副本已与该提交的 Git blob 核对。
 - Arm CMSIS-Core：`随附 Apache-2.0 文本 <boards/nucleo-g474re/cmsis/core/LICENSE.txt>`_ ；ST CMSIS Device（含 Templates 下的启动及系统文件）：`随附 Apache-2.0 文本 <boards/nucleo-g474re/cmsis/device/LICENSE.md>`_ 。原版权与许可适用于各自文件。参见 `ST 分组件说明 <https://github.com/STMicroelectronics/x-cube-azrtos-g4/blob/20a91a2e6f37b58bb424946535c7ac9111481128/LICENSE.md>`_ 。
 - ``boards/nucleo-g474re/STM32G474RETX_FLASH.ld`` 是本项目为 GNU ld 编写的板级布局，不是 ST 工程原脚本；``board_threadx.c`` 是本项目的 ThreadX 板级适配。最小 Renode 测试平台是仿真描述，不是 ST 官方板级模型，不随仓库分发 Renode。
+
+- ``boards/nucleo-g474re/pruned/`` 是固定 GNU/M4F 配置的派生副本。9 个发生裁剪的文件在文件开头标出了修改，保留上游版权头；其余 3 份（启动汇编、板级适配、链接脚本）逐字节不变。CMSIS 派生部分沿用上述相应 Apache-2.0 许可。`裁剪清单 <reports/g474re-prune/manifest.json>`_ 可逐文件核对裁前、裁后哈希与选支。

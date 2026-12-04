@@ -1,0 +1,4358 @@
+{
+ "profile": "NUCLEO-G474RE / C11 / GNU / M4F hard-float; board-only",
+ "compiler": "arm-none-eabi-gcc.exe (GNU Tools for STM32 14.3.rel1.20251027-0700) 14.3.1 20250623",
+ "flags": [
+  "-mcpu=cortex-m4",
+  "-mthumb",
+  "-mfpu=fpv4-sp-d16",
+  "-mfloat-abi=hard",
+  "-std=c11",
+  "-O1",
+  "-g",
+  "-ffunction-sections",
+  "-fdata-sections",
+  "-fno-common",
+  "-DSTM32G474xx",
+  "-DUSER_VECT_TAB_ADDRESS"
+ ],
+ "autoconf_sha256": "49c9bebd295564446576cc6f4a75fa5d7ef0128f16280adb8800ddd890734404",
+ "contexts": [
+  "board_threadx.c",
+  "system_stm32g4xx.c"
+ ],
+ "parity": {
+  "board_threadx.c": {
+   "preprocessed_lines": 19304,
+   "final_macros": 16337
+  },
+  "system_stm32g4xx.c": {
+   "preprocessed_lines": 17759,
+   "final_macros": 15620
+  }
+ },
+ "repeated_includes_checked": true,
+ "files": {
+  "STM32G474RETX_FLASH.ld": {
+   "before": {
+    "physical": 53,
+    "effective": 45,
+    "sha256": "6adc0c5867832746606f35f9c1f13424e43407a85266a16a9ebd17fefe17f9bd"
+   },
+   "after": {
+    "physical": 53,
+    "effective": 45,
+    "sha256": "6adc0c5867832746606f35f9c1f13424e43407a85266a16a9ebd17fefe17f9bd"
+   },
+   "groups": []
+  },
+  "board_threadx.c": {
+   "before": {
+    "physical": 43,
+    "effective": 33,
+    "sha256": "81da6250f71345bdad7ad40089a9dab974454a0c29a709165cf2b55c4996df04"
+   },
+   "after": {
+    "physical": 43,
+    "effective": 33,
+    "sha256": "81da6250f71345bdad7ad40089a9dab974454a0c29a709165cf2b55c4996df04"
+   },
+   "groups": []
+  },
+  "cmsis/core/cmsis_compiler.h": {
+   "before": {
+    "physical": 283,
+    "effective": 206,
+    "sha256": "b51963d271c1571ca3463654c76aa7ea50c4eac5d0a2710df10414ac64d9e0f8"
+   },
+   "after": {
+    "physical": 43,
+    "effective": 5,
+    "sha256": "5e4fd5e533eba729ff918d1ece3ce97f75811131af806b97fb30e637b421e3b0"
+   },
+   "groups": [
+    {
+     "line": 25,
+     "end": 282,
+     "condition": "ifndef __CMSIS_COMPILER_H",
+     "mode": "include-guard",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 25,
+       "selected": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "line": 33,
+     "end": 279,
+     "condition": "if defined ( __CC_ARM )",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 33,
+       "selected": [
+        0,
+        0
+       ]
+      },
+      {
+       "line": 40,
+       "selected": [
+        0,
+        0
+       ]
+      },
+      {
+       "line": 46,
+       "selected": [
+        0,
+        0
+       ]
+      },
+      {
+       "line": 53,
+       "selected": [
+        1,
+        1
+       ]
+      },
+      {
+       "line": 60,
+       "selected": [
+        0,
+        0
+       ]
+      },
+      {
+       "line": 67,
+       "selected": [
+        0,
+        0
+       ]
+      },
+      {
+       "line": 135,
+       "selected": [
+        0,
+        0
+       ]
+      },
+      {
+       "line": 208,
+       "selected": [
+        0,
+        0
+       ]
+      },
+      {
+       "line": 277,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 70,
+     "end": 72,
+     "condition": "ifndef __ASM",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 70,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 73,
+     "end": 75,
+     "condition": "ifndef __INLINE",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 73,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 76,
+     "end": 78,
+     "condition": "ifndef __STATIC_INLINE",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 76,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 79,
+     "end": 81,
+     "condition": "ifndef __STATIC_FORCEINLINE",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 79,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 82,
+     "end": 84,
+     "condition": "ifndef __NO_RETURN",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 82,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 85,
+     "end": 87,
+     "condition": "ifndef __USED",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 85,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 88,
+     "end": 90,
+     "condition": "ifndef __WEAK",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 88,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 91,
+     "end": 93,
+     "condition": "ifndef __PACKED",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 91,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 94,
+     "end": 96,
+     "condition": "ifndef __PACKED_STRUCT",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 94,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 97,
+     "end": 99,
+     "condition": "ifndef __PACKED_UNION",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 97,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 100,
+     "end": 103,
+     "condition": "ifndef __UNALIGNED_UINT32",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 100,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 104,
+     "end": 107,
+     "condition": "ifndef __UNALIGNED_UINT16_WRITE",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 104,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 108,
+     "end": 111,
+     "condition": "ifndef __UNALIGNED_UINT16_READ",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 108,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 112,
+     "end": 115,
+     "condition": "ifndef __UNALIGNED_UINT32_WRITE",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 112,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 116,
+     "end": 119,
+     "condition": "ifndef __UNALIGNED_UINT32_READ",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 116,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 120,
+     "end": 122,
+     "condition": "ifndef __ALIGNED",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 120,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 123,
+     "end": 125,
+     "condition": "ifndef __RESTRICT",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 123,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 126,
+     "end": 129,
+     "condition": "ifndef __COMPILER_BARRIER",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 126,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 142,
+     "end": 144,
+     "condition": "ifndef __ASM",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 142,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 145,
+     "end": 147,
+     "condition": "ifndef __INLINE",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 145,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 148,
+     "end": 150,
+     "condition": "ifndef __STATIC_INLINE",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 148,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 151,
+     "end": 153,
+     "condition": "ifndef __STATIC_FORCEINLINE",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 151,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 154,
+     "end": 156,
+     "condition": "ifndef __NO_RETURN",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 154,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 157,
+     "end": 159,
+     "condition": "ifndef __USED",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 157,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 160,
+     "end": 162,
+     "condition": "ifndef __WEAK",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 160,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 163,
+     "end": 165,
+     "condition": "ifndef __PACKED",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 163,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 166,
+     "end": 168,
+     "condition": "ifndef __PACKED_STRUCT",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 166,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 169,
+     "end": 171,
+     "condition": "ifndef __PACKED_UNION",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 169,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 172,
+     "end": 175,
+     "condition": "ifndef __UNALIGNED_UINT32",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 172,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 176,
+     "end": 179,
+     "condition": "ifndef __UNALIGNED_UINT16_WRITE",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 176,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 180,
+     "end": 183,
+     "condition": "ifndef __UNALIGNED_UINT16_READ",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 180,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 184,
+     "end": 187,
+     "condition": "ifndef __UNALIGNED_UINT32_WRITE",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 184,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 188,
+     "end": 191,
+     "condition": "ifndef __UNALIGNED_UINT32_READ",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 188,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 192,
+     "end": 194,
+     "condition": "ifndef __ALIGNED",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 192,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 195,
+     "end": 198,
+     "condition": "ifndef __RESTRICT",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 195,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 199,
+     "end": 202,
+     "condition": "ifndef __COMPILER_BARRIER",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 199,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 211,
+     "end": 213,
+     "condition": "ifndef __ASM",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 211,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 214,
+     "end": 216,
+     "condition": "ifndef __INLINE",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 214,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 217,
+     "end": 219,
+     "condition": "ifndef __STATIC_INLINE",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 217,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 220,
+     "end": 222,
+     "condition": "ifndef __STATIC_FORCEINLINE",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 220,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 223,
+     "end": 226,
+     "condition": "ifndef __NO_RETURN",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 223,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 227,
+     "end": 230,
+     "condition": "ifndef __USED",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 227,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 231,
+     "end": 233,
+     "condition": "ifndef __WEAK",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 231,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 234,
+     "end": 236,
+     "condition": "ifndef __PACKED",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 234,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 237,
+     "end": 239,
+     "condition": "ifndef __PACKED_STRUCT",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 237,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 240,
+     "end": 242,
+     "condition": "ifndef __PACKED_UNION",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 240,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 243,
+     "end": 246,
+     "condition": "ifndef __UNALIGNED_UINT32",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 243,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 247,
+     "end": 250,
+     "condition": "ifndef __UNALIGNED_UINT16_WRITE",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 247,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 251,
+     "end": 254,
+     "condition": "ifndef __UNALIGNED_UINT16_READ",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 251,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 255,
+     "end": 258,
+     "condition": "ifndef __UNALIGNED_UINT32_WRITE",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 255,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 259,
+     "end": 262,
+     "condition": "ifndef __UNALIGNED_UINT32_READ",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 259,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 263,
+     "end": 266,
+     "condition": "ifndef __ALIGNED",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 263,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 267,
+     "end": 270,
+     "condition": "ifndef __RESTRICT",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 267,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 271,
+     "end": 274,
+     "condition": "ifndef __COMPILER_BARRIER",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 271,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "cmsis/core/cmsis_gcc.h": {
+   "before": {
+    "physical": 2168,
+    "effective": 1168,
+    "sha256": "1fba3e120e5c0a439e0982bd37fae04bd033dbd14187428214462a1707c56252"
+   },
+   "after": {
+    "physical": 1393,
+    "effective": 717,
+    "sha256": "568e8482f84ba7a3af62737240310bcd38ba42fa22703da76ecbd7dc1b655b4c"
+   },
+   "groups": [
+    {
+     "line": 25,
+     "end": 2168,
+     "condition": "ifndef __CMSIS_GCC_H",
+     "mode": "include-guard",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 25,
+       "selected": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "line": 35,
+     "end": 37,
+     "condition": "ifndef __has_builtin",
+     "mode": "no-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 35,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 40,
+     "end": 42,
+     "condition": "ifndef __ASM",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 40,
+       "selected": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "line": 43,
+     "end": 45,
+     "condition": "ifndef __INLINE",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 43,
+       "selected": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "line": 46,
+     "end": 48,
+     "condition": "ifndef __STATIC_INLINE",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 46,
+       "selected": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "line": 49,
+     "end": 51,
+     "condition": "ifndef __STATIC_FORCEINLINE",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 49,
+       "selected": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "line": 52,
+     "end": 54,
+     "condition": "ifndef __NO_RETURN",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 52,
+       "selected": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "line": 55,
+     "end": 57,
+     "condition": "ifndef __USED",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 55,
+       "selected": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "line": 58,
+     "end": 60,
+     "condition": "ifndef __WEAK",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 58,
+       "selected": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "line": 61,
+     "end": 63,
+     "condition": "ifndef __PACKED",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 61,
+       "selected": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "line": 64,
+     "end": 66,
+     "condition": "ifndef __PACKED_STRUCT",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 64,
+       "selected": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "line": 67,
+     "end": 69,
+     "condition": "ifndef __PACKED_UNION",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 67,
+       "selected": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "line": 70,
+     "end": 77,
+     "condition": "ifndef __UNALIGNED_UINT32",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 70,
+       "selected": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "line": 78,
+     "end": 85,
+     "condition": "ifndef __UNALIGNED_UINT16_WRITE",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 78,
+       "selected": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "line": 86,
+     "end": 93,
+     "condition": "ifndef __UNALIGNED_UINT16_READ",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 86,
+       "selected": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "line": 94,
+     "end": 101,
+     "condition": "ifndef __UNALIGNED_UINT32_WRITE",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 94,
+       "selected": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "line": 102,
+     "end": 109,
+     "condition": "ifndef __UNALIGNED_UINT32_READ",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 102,
+       "selected": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "line": 110,
+     "end": 112,
+     "condition": "ifndef __ALIGNED",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 110,
+       "selected": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "line": 113,
+     "end": 115,
+     "condition": "ifndef __RESTRICT",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 113,
+       "selected": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "line": 116,
+     "end": 118,
+     "condition": "ifndef __COMPILER_BARRIER",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 116,
+       "selected": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "line": 122,
+     "end": 167,
+     "condition": "ifndef __PROGRAM_START",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 122,
+       "selected": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "line": 169,
+     "end": 171,
+     "condition": "ifndef __INITIAL_SP",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 169,
+       "selected": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "line": 173,
+     "end": 175,
+     "condition": "ifndef __STACK_LIMIT",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 173,
+       "selected": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "line": 177,
+     "end": 179,
+     "condition": "ifndef __VECTOR_TABLE",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 177,
+       "selected": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "line": 181,
+     "end": 183,
+     "condition": "ifndef __VECTOR_TABLE_ATTRIBUTE",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 181,
+       "selected": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "line": 227,
+     "end": 240,
+     "condition": "if (defined (__ARM_FEATURE_CMSE ) && (__ARM_FEATURE_CMSE == 3))",
+     "mode": "no-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 227,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 254,
+     "end": 264,
+     "condition": "if (defined (__ARM_FEATURE_CMSE ) && (__ARM_FEATURE_CMSE == 3))",
+     "mode": "no-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 254,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 323,
+     "end": 336,
+     "condition": "if (defined (__ARM_FEATURE_CMSE ) && (__ARM_FEATURE_CMSE == 3))",
+     "mode": "no-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 323,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 350,
+     "end": 360,
+     "condition": "if (defined (__ARM_FEATURE_CMSE ) && (__ARM_FEATURE_CMSE == 3))",
+     "mode": "no-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 350,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 377,
+     "end": 390,
+     "condition": "if (defined (__ARM_FEATURE_CMSE ) && (__ARM_FEATURE_CMSE == 3))",
+     "mode": "no-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 377,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 404,
+     "end": 414,
+     "condition": "if (defined (__ARM_FEATURE_CMSE ) && (__ARM_FEATURE_CMSE == 3))",
+     "mode": "no-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 404,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 417,
+     "end": 441,
+     "condition": "if (defined (__ARM_FEATURE_CMSE ) && (__ARM_FEATURE_CMSE == 3))",
+     "mode": "no-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 417,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 458,
+     "end": 471,
+     "condition": "if (defined (__ARM_FEATURE_CMSE ) && (__ARM_FEATURE_CMSE == 3))",
+     "mode": "no-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 458,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 485,
+     "end": 495,
+     "condition": "if (defined (__ARM_FEATURE_CMSE ) && (__ARM_FEATURE_CMSE == 3))",
+     "mode": "no-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 485,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 498,
+     "end": 644,
+     "condition": "if ((defined (__ARM_ARCH_7M__ ) && (__ARM_ARCH_7M__ == 1)) || (defined (__ARM_ARCH_7EM__ ) && (__ARM_ARCH_7EM__ == 1)) || (defined (__ARM_ARCH_8M_MAIN__ ) && (__ARM_ARCH_8M_MAIN__ == 1)) )",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 498,
+       "selected": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "line": 537,
+     "end": 550,
+     "condition": "if (defined (__ARM_FEATURE_CMSE ) && (__ARM_FEATURE_CMSE == 3))",
+     "mode": "no-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 537,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 564,
+     "end": 574,
+     "condition": "if (defined (__ARM_FEATURE_CMSE ) && (__ARM_FEATURE_CMSE == 3))",
+     "mode": "no-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 564,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 603,
+     "end": 616,
+     "condition": "if (defined (__ARM_FEATURE_CMSE ) && (__ARM_FEATURE_CMSE == 3))",
+     "mode": "no-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 603,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 630,
+     "end": 640,
+     "condition": "if (defined (__ARM_FEATURE_CMSE ) && (__ARM_FEATURE_CMSE == 3))",
+     "mode": "no-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 630,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 647,
+     "end": 825,
+     "condition": "if ((defined (__ARM_ARCH_8M_MAIN__ ) && (__ARM_ARCH_8M_MAIN__ == 1)) || (defined (__ARM_ARCH_8M_BASE__ ) && (__ARM_ARCH_8M_BASE__ == 1)) )",
+     "mode": "no-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 647,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 661,
+     "end": 669,
+     "condition": "if (!(defined (__ARM_ARCH_8M_MAIN__ ) && (__ARM_ARCH_8M_MAIN__ == 1)) && (!defined (__ARM_FEATURE_CMSE) || (__ARM_FEATURE_CMSE < 3)))",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 661,
+       "selected": [
+        0,
+        0
+       ]
+      },
+      {
+       "line": 665,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 672,
+     "end": 692,
+     "condition": "if (defined (__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3))",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 672,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 683,
+     "end": 690,
+     "condition": "if (!(defined (__ARM_ARCH_8M_MAIN__ ) && (__ARM_ARCH_8M_MAIN__ == 1)))",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 683,
+       "selected": [
+        0,
+        0
+       ]
+      },
+      {
+       "line": 686,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 706,
+     "end": 712,
+     "condition": "if (!(defined (__ARM_ARCH_8M_MAIN__ ) && (__ARM_ARCH_8M_MAIN__ == 1)) && (!defined (__ARM_FEATURE_CMSE) || (__ARM_FEATURE_CMSE < 3)))",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 706,
+       "selected": [
+        0,
+        0
+       ]
+      },
+      {
+       "line": 710,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 716,
+     "end": 734,
+     "condition": "if (defined (__ARM_FEATURE_CMSE ) && (__ARM_FEATURE_CMSE == 3))",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 716,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 727,
+     "end": 732,
+     "condition": "if (!(defined (__ARM_ARCH_8M_MAIN__ ) && (__ARM_ARCH_8M_MAIN__ == 1)))",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 727,
+       "selected": [
+        0,
+        0
+       ]
+      },
+      {
+       "line": 730,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 748,
+     "end": 756,
+     "condition": "if (!(defined (__ARM_ARCH_8M_MAIN__ ) && (__ARM_ARCH_8M_MAIN__ == 1)) && (!defined (__ARM_FEATURE_CMSE) || (__ARM_FEATURE_CMSE < 3)))",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 748,
+       "selected": [
+        0,
+        0
+       ]
+      },
+      {
+       "line": 752,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 760,
+     "end": 780,
+     "condition": "if (defined (__ARM_FEATURE_CMSE ) && (__ARM_FEATURE_CMSE == 3))",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 760,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 771,
+     "end": 778,
+     "condition": "if (!(defined (__ARM_ARCH_8M_MAIN__ ) && (__ARM_ARCH_8M_MAIN__ == 1)))",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 771,
+       "selected": [
+        0,
+        0
+       ]
+      },
+      {
+       "line": 774,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 794,
+     "end": 800,
+     "condition": "if (!(defined (__ARM_ARCH_8M_MAIN__ ) && (__ARM_ARCH_8M_MAIN__ == 1)) && (!defined (__ARM_FEATURE_CMSE) || (__ARM_FEATURE_CMSE < 3)))",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 794,
+       "selected": [
+        0,
+        0
+       ]
+      },
+      {
+       "line": 798,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 804,
+     "end": 822,
+     "condition": "if (defined (__ARM_FEATURE_CMSE ) && (__ARM_FEATURE_CMSE == 3))",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 804,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 815,
+     "end": 820,
+     "condition": "if (!(defined (__ARM_ARCH_8M_MAIN__ ) && (__ARM_ARCH_8M_MAIN__ == 1)))",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 815,
+       "selected": [
+        0,
+        0
+       ]
+      },
+      {
+       "line": 818,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 835,
+     "end": 850,
+     "condition": "if ((defined (__FPU_PRESENT) && (__FPU_PRESENT == 1U)) && (defined (__FPU_USED ) && (__FPU_USED == 1U)) )",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 835,
+       "selected": [
+        1,
+        1
+       ]
+      },
+      {
+       "line": 848,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 837,
+     "end": 847,
+     "condition": "if __has_builtin(__builtin_arm_get_fpscr)",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 837,
+       "selected": [
+        1,
+        1
+       ]
+      },
+      {
+       "line": 842,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 861,
+     "end": 873,
+     "condition": "if ((defined (__FPU_PRESENT) && (__FPU_PRESENT == 1U)) && (defined (__FPU_USED ) && (__FPU_USED == 1U)) )",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 861,
+       "selected": [
+        1,
+        1
+       ]
+      },
+      {
+       "line": 871,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 863,
+     "end": 870,
+     "condition": "if __has_builtin(__builtin_arm_set_fpscr)",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 863,
+       "selected": [
+        1,
+        1
+       ]
+      },
+      {
+       "line": 868,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 889,
+     "end": 897,
+     "condition": "if defined (__thumb__) && !defined (__thumb2__)",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 889,
+       "selected": [
+        0,
+        0
+       ]
+      },
+      {
+       "line": 893,
+       "selected": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "line": 969,
+     "end": 976,
+     "condition": "if (__GNUC__ > 4) || (__GNUC__ == 4 && __GNUC_MINOR__ >= 5)",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 969,
+       "selected": [
+        1,
+        1
+       ]
+      },
+      {
+       "line": 971,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 1003,
+     "end": 1010,
+     "condition": "if (__GNUC__ > 4) || (__GNUC__ == 4 && __GNUC_MINOR__ >= 8)",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 1003,
+       "selected": [
+        1,
+        1
+       ]
+      },
+      {
+       "line": 1005,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 1052,
+     "end": 1067,
+     "condition": "if ((defined (__ARM_ARCH_7M__ ) && (__ARM_ARCH_7M__ == 1)) || (defined (__ARM_ARCH_7EM__ ) && (__ARM_ARCH_7EM__ == 1)) || (defined (__ARM_ARCH_8M_MAIN__ ) && (__ARM_ARCH_8M_MAIN__ == 1)) )",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 1052,
+       "selected": [
+        1,
+        1
+       ]
+      },
+      {
+       "line": 1056,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 1097,
+     "end": 1223,
+     "condition": "if ((defined (__ARM_ARCH_7M__ ) && (__ARM_ARCH_7M__ == 1)) || (defined (__ARM_ARCH_7EM__ ) && (__ARM_ARCH_7EM__ == 1)) || (defined (__ARM_ARCH_8M_MAIN__ ) && (__ARM_ARCH_8M_MAIN__ == 1)) || (defined (__ARM_ARCH_8M_BASE__ ) && (__ARM_ARCH_8M_BASE__ == 1)) )",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 1097,
+       "selected": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "line": 1111,
+     "end": 1118,
+     "condition": "if (__GNUC__ > 4) || (__GNUC__ == 4 && __GNUC_MINOR__ >= 8)",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 1111,
+       "selected": [
+        1,
+        1
+       ]
+      },
+      {
+       "line": 1113,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 1133,
+     "end": 1140,
+     "condition": "if (__GNUC__ > 4) || (__GNUC__ == 4 && __GNUC_MINOR__ >= 8)",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 1133,
+       "selected": [
+        1,
+        1
+       ]
+      },
+      {
+       "line": 1135,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 1226,
+     "end": 1426,
+     "condition": "if ((defined (__ARM_ARCH_7M__ ) && (__ARM_ARCH_7M__ == 1)) || (defined (__ARM_ARCH_7EM__ ) && (__ARM_ARCH_7EM__ == 1)) || (defined (__ARM_ARCH_8M_MAIN__ ) && (__ARM_ARCH_8M_MAIN__ == 1)) )",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 1226,
+       "selected": [
+        1,
+        1
+       ]
+      },
+      {
+       "line": 1371,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 1287,
+     "end": 1294,
+     "condition": "if (__GNUC__ > 4) || (__GNUC__ == 4 && __GNUC_MINOR__ >= 8)",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 1287,
+       "selected": [
+        1,
+        1
+       ]
+      },
+      {
+       "line": 1289,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 1309,
+     "end": 1316,
+     "condition": "if (__GNUC__ > 4) || (__GNUC__ == 4 && __GNUC_MINOR__ >= 8)",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 1309,
+       "selected": [
+        1,
+        1
+       ]
+      },
+      {
+       "line": 1311,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 1429,
+     "end": 1608,
+     "condition": "if ((defined (__ARM_ARCH_8M_MAIN__ ) && (__ARM_ARCH_8M_MAIN__ == 1)) || (defined (__ARM_ARCH_8M_BASE__ ) && (__ARM_ARCH_8M_BASE__ == 1)) )",
+     "mode": "no-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 1429,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 1619,
+     "end": 2162,
+     "condition": "if (defined (__ARM_FEATURE_DSP) && (__ARM_FEATURE_DSP == 1))",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 1619,
+       "selected": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "line": 2013,
+     "end": 2017,
+     "condition": "ifndef __ARMEB__",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 2013,
+       "selected": [
+        1,
+        1
+       ]
+      },
+      {
+       "line": 2015,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 2030,
+     "end": 2034,
+     "condition": "ifndef __ARMEB__",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 2030,
+       "selected": [
+        1,
+        1
+       ]
+      },
+      {
+       "line": 2032,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 2079,
+     "end": 2083,
+     "condition": "ifndef __ARMEB__",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 2079,
+       "selected": [
+        1,
+        1
+       ]
+      },
+      {
+       "line": 2081,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 2096,
+     "end": 2100,
+     "condition": "ifndef __ARMEB__",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 2096,
+       "selected": [
+        1,
+        1
+       ]
+      },
+      {
+       "line": 2098,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 2129,
+     "end": 2146,
+     "condition": "if 0",
+     "mode": "no-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 2129,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "cmsis/core/cmsis_version.h": {
+   "before": {
+    "physical": 39,
+    "effective": 12,
+    "sha256": "1b2c47a90e9ae741c8fd4d0f323495327b25ff5d555a6c7afd6749a65ba1bb8e"
+   },
+   "after": {
+    "physical": 35,
+    "effective": 7,
+    "sha256": "56681414b6260dcc78e0c6998fd1640aeb0385f90a67fd00e90ce7a703f281aa"
+   },
+   "groups": [
+    {
+     "line": 25,
+     "end": 29,
+     "condition": "if defined ( __ICCARM__ )",
+     "mode": "no-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 25,
+       "selected": [
+        0,
+        0
+       ]
+      },
+      {
+       "line": 27,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 31,
+     "end": 39,
+     "condition": "ifndef __CMSIS_VERSION_H",
+     "mode": "include-guard",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 31,
+       "selected": [
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "cmsis/core/core_cm4.h": {
+   "before": {
+    "physical": 2124,
+    "effective": 1178,
+    "sha256": "53d609b900c262650fcaf5a48eabd0fa299c3ac4d1426eb0f20e2aab053f8abb"
+   },
+   "after": {
+    "physical": 1971,
+    "effective": 1034,
+    "sha256": "04369ebb4101716314e0eb829b7c5dc850dbb39e2ffb117fbc887c83569c89f2"
+   },
+   "groups": [
+    {
+     "line": 25,
+     "end": 29,
+     "condition": "if defined ( __ICCARM__ )",
+     "mode": "no-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 25,
+       "selected": [
+        0,
+        0
+       ]
+      },
+      {
+       "line": 27,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 31,
+     "end": 169,
+     "condition": "ifndef __CORE_CM4_H_GENERIC",
+     "mode": "include-guard",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 31,
+       "selected": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "line": 36,
+     "end": 38,
+     "condition": "ifdef __cplusplus",
+     "mode": "no-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 36,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 76,
+     "end": 160,
+     "condition": "if defined ( __CC_ARM )",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 76,
+       "selected": [
+        0,
+        0
+       ]
+      },
+      {
+       "line": 88,
+       "selected": [
+        0,
+        0
+       ]
+      },
+      {
+       "line": 100,
+       "selected": [
+        1,
+        1
+       ]
+      },
+      {
+       "line": 112,
+       "selected": [
+        0,
+        0
+       ]
+      },
+      {
+       "line": 124,
+       "selected": [
+        0,
+        0
+       ]
+      },
+      {
+       "line": 136,
+       "selected": [
+        0,
+        0
+       ]
+      },
+      {
+       "line": 148,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 77,
+     "end": 86,
+     "condition": "if defined __TARGET_FPU_VFP",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 77,
+       "selected": [
+        0,
+        0
+       ]
+      },
+      {
+       "line": 84,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 78,
+     "end": 83,
+     "condition": "if defined (__FPU_PRESENT) && (__FPU_PRESENT == 1U)",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 78,
+       "selected": [
+        0,
+        0
+       ]
+      },
+      {
+       "line": 80,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 89,
+     "end": 98,
+     "condition": "if defined __ARM_FP",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 89,
+       "selected": [
+        0,
+        0
+       ]
+      },
+      {
+       "line": 96,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 90,
+     "end": 95,
+     "condition": "if defined (__FPU_PRESENT) && (__FPU_PRESENT == 1U)",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 90,
+       "selected": [
+        0,
+        0
+       ]
+      },
+      {
+       "line": 92,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 101,
+     "end": 110,
+     "condition": "if defined (__VFP_FP__) && !defined(__SOFTFP__)",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 101,
+       "selected": [
+        1,
+        1
+       ]
+      },
+      {
+       "line": 108,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 102,
+     "end": 107,
+     "condition": "if defined (__FPU_PRESENT) && (__FPU_PRESENT == 1U)",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 102,
+       "selected": [
+        1,
+        1
+       ]
+      },
+      {
+       "line": 104,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 113,
+     "end": 122,
+     "condition": "if defined __ARMVFP__",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 113,
+       "selected": [
+        0,
+        0
+       ]
+      },
+      {
+       "line": 120,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 114,
+     "end": 119,
+     "condition": "if defined (__FPU_PRESENT) && (__FPU_PRESENT == 1U)",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 114,
+       "selected": [
+        0,
+        0
+       ]
+      },
+      {
+       "line": 116,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 125,
+     "end": 134,
+     "condition": "if defined __TI_VFP_SUPPORT__",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 125,
+       "selected": [
+        0,
+        0
+       ]
+      },
+      {
+       "line": 132,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 126,
+     "end": 131,
+     "condition": "if defined (__FPU_PRESENT) && (__FPU_PRESENT == 1U)",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 126,
+       "selected": [
+        0,
+        0
+       ]
+      },
+      {
+       "line": 128,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 137,
+     "end": 146,
+     "condition": "if defined __FPU_VFP__",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 137,
+       "selected": [
+        0,
+        0
+       ]
+      },
+      {
+       "line": 144,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 138,
+     "end": 143,
+     "condition": "if defined (__FPU_PRESENT) && (__FPU_PRESENT == 1U)",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 138,
+       "selected": [
+        0,
+        0
+       ]
+      },
+      {
+       "line": 140,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 149,
+     "end": 158,
+     "condition": "if ( __CSMC__ & 0x400U)",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 149,
+       "selected": [
+        0,
+        0
+       ]
+      },
+      {
+       "line": 156,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 150,
+     "end": 155,
+     "condition": "if defined (__FPU_PRESENT) && (__FPU_PRESENT == 1U)",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 150,
+       "selected": [
+        0,
+        0
+       ]
+      },
+      {
+       "line": 152,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 165,
+     "end": 167,
+     "condition": "ifdef __cplusplus",
+     "mode": "no-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 165,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 171,
+     "end": 2124,
+     "condition": "ifndef __CMSIS_GENERIC",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 171,
+       "selected": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "line": 173,
+     "end": 2122,
+     "condition": "ifndef __CORE_CM4_H_DEPENDANT",
+     "mode": "include-guard",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 173,
+       "selected": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "line": 176,
+     "end": 178,
+     "condition": "ifdef __cplusplus",
+     "mode": "no-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 176,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 181,
+     "end": 206,
+     "condition": "if defined __CHECK_DEVICE_DEFINES",
+     "mode": "no-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 181,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 182,
+     "end": 185,
+     "condition": "ifndef __CM4_REV",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 182,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 187,
+     "end": 190,
+     "condition": "ifndef __FPU_PRESENT",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 187,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 192,
+     "end": 195,
+     "condition": "ifndef __MPU_PRESENT",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 192,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 197,
+     "end": 200,
+     "condition": "ifndef __NVIC_PRIO_BITS",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 197,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 202,
+     "end": 205,
+     "condition": "ifndef __Vendor_SysTickConfig",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 202,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 216,
+     "end": 220,
+     "condition": "ifdef __cplusplus",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 216,
+       "selected": [
+        0,
+        0
+       ]
+      },
+      {
+       "line": 218,
+       "selected": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "line": 1197,
+     "end": 1291,
+     "condition": "if defined (__MPU_PRESENT) && (__MPU_PRESENT == 1U)",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 1197,
+       "selected": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "line": 1563,
+     "end": 1566,
+     "condition": "if defined (__MPU_PRESENT) && (__MPU_PRESENT == 1U)",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 1563,
+       "selected": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "line": 1597,
+     "end": 1615,
+     "condition": "ifdef CMSIS_NVIC_VIRTUAL",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 1597,
+       "selected": [
+        0,
+        0
+       ]
+      },
+      {
+       "line": 1602,
+       "selected": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "line": 1598,
+     "end": 1600,
+     "condition": "ifndef CMSIS_NVIC_VIRTUAL_HEADER_FILE",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 1598,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 1617,
+     "end": 1625,
+     "condition": "ifdef CMSIS_VECTAB_VIRTUAL",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 1617,
+       "selected": [
+        0,
+        0
+       ]
+      },
+      {
+       "line": 1622,
+       "selected": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "line": 1618,
+     "end": 1620,
+     "condition": "ifndef CMSIS_VECTAB_VIRTUAL_HEADER_FILE",
+     "mode": "outer-not-entered",
+     "reached": [
+      0,
+      0
+     ],
+     "arms": [
+      {
+       "line": 1618,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 1953,
+     "end": 1957,
+     "condition": "if defined (__MPU_PRESENT) && (__MPU_PRESENT == 1U)",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 1953,
+       "selected": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "line": 2004,
+     "end": 2033,
+     "condition": "if defined (__Vendor_SysTickConfig) && (__Vendor_SysTickConfig == 0U)",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 2004,
+       "selected": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "line": 2118,
+     "end": 2120,
+     "condition": "ifdef __cplusplus",
+     "mode": "no-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 2118,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "cmsis/core/mpu_armv7.h": {
+   "before": {
+    "physical": 272,
+    "effective": 122,
+    "sha256": "c9ad7cc99ba0481365550ae997c63cde9732d067d9ec0de28b0d6ac39280656d"
+   },
+   "after": {
+    "physical": 264,
+    "effective": 113,
+    "sha256": "45188d959e84b5141c8ee35f73cbd4812778cb253d158c3544f16374e0eed8be"
+   },
+   "groups": [
+    {
+     "line": 25,
+     "end": 29,
+     "condition": "if defined ( __ICCARM__ )",
+     "mode": "no-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 25,
+       "selected": [
+        0,
+        0
+       ]
+      },
+      {
+       "line": 27,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 31,
+     "end": 272,
+     "condition": "ifndef ARM_MPU_ARMV7_H",
+     "mode": "include-guard",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 31,
+       "selected": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "line": 194,
+     "end": 196,
+     "condition": "ifdef SCB_SHCSR_MEMFAULTENA_Msk",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 194,
+       "selected": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "line": 206,
+     "end": 208,
+     "condition": "ifdef SCB_SHCSR_MEMFAULTENA_Msk",
+     "mode": "one-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 206,
+       "selected": [
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "cmsis/device/stm32g474xx.h": {
+   "before": {
+    "physical": 18130,
+    "effective": 15609,
+    "sha256": "9f556f52c193e0617bbb1bafc9efb972d1a5038e0f0168f22a34163b5df1764d"
+   },
+   "after": {
+    "physical": 18125,
+    "effective": 15603,
+    "sha256": "fff4c10c44022322c273c5ec1a593483c443b395ca16a76fcce8f8010a2c85a5"
+   },
+   "groups": [
+    {
+     "line": 33,
+     "end": 18121,
+     "condition": "ifndef __STM32G474xx_H",
+     "mode": "include-guard",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 33,
+       "selected": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "line": 36,
+     "end": 38,
+     "condition": "ifdef __cplusplus",
+     "mode": "no-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 36,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 18117,
+     "end": 18119,
+     "condition": "ifdef __cplusplus",
+     "mode": "no-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 18117,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "cmsis/device/stm32g4xx.h": {
+   "before": {
+    "physical": 259,
+    "effective": 118,
+    "sha256": "b5cead07741d2b382b71a7ac13285de4e29ca6b8df26d14de182233c399f0786"
+   },
+   "after": {
+    "physical": 211,
+    "effective": 79,
+    "sha256": "b4697cea58040ed0c2e0714f7138180c2aa1109658ca631f30fc66b8807ef03b"
+   },
+   "groups": [
+    {
+     "line": 37,
+     "end": 248,
+     "condition": "ifndef __STM32G4xx_H",
+     "mode": "include-guard",
+     "reached": [
+      0,
+      1
+     ],
+     "arms": [
+      {
+       "line": 37,
+       "selected": [
+        0,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "line": 40,
+     "end": 42,
+     "condition": "ifdef __cplusplus",
+     "mode": "no-arm",
+     "reached": [
+      0,
+      1
+     ],
+     "arms": [
+      {
+       "line": 40,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 51,
+     "end": 53,
+     "condition": "if !defined (STM32G4)",
+     "mode": "one-arm",
+     "reached": [
+      0,
+      1
+     ],
+     "arms": [
+      {
+       "line": 51,
+       "selected": [
+        0,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "line": 59,
+     "end": 72,
+     "condition": "if !defined (STM32G431xx) && !defined (STM32G441xx) && !defined (STM32G471xx) && !defined (STM32G473xx) && !defined (STM32G474xx) && !defined (STM32G484xx) && !defined (STM32GBK1CB) && !defined (STM32G491xx) && !defined (STM32G4A1xx)",
+     "mode": "no-arm",
+     "reached": [
+      0,
+      1
+     ],
+     "arms": [
+      {
+       "line": 59,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 77,
+     "end": 84,
+     "condition": "if !defined (USE_HAL_DRIVER)",
+     "mode": "one-arm",
+     "reached": [
+      0,
+      1
+     ],
+     "arms": [
+      {
+       "line": 77,
+       "selected": [
+        0,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "line": 106,
+     "end": 128,
+     "condition": "if defined(STM32G431xx)",
+     "mode": "one-arm",
+     "reached": [
+      0,
+      1
+     ],
+     "arms": [
+      {
+       "line": 106,
+       "selected": [
+        0,
+        0
+       ]
+      },
+      {
+       "line": 108,
+       "selected": [
+        0,
+        0
+       ]
+      },
+      {
+       "line": 110,
+       "selected": [
+        0,
+        0
+       ]
+      },
+      {
+       "line": 112,
+       "selected": [
+        0,
+        0
+       ]
+      },
+      {
+       "line": 114,
+       "selected": [
+        0,
+        0
+       ]
+      },
+      {
+       "line": 116,
+       "selected": [
+        0,
+        1
+       ]
+      },
+      {
+       "line": 118,
+       "selected": [
+        0,
+        0
+       ]
+      },
+      {
+       "line": 120,
+       "selected": [
+        0,
+        0
+       ]
+      },
+      {
+       "line": 122,
+       "selected": [
+        0,
+        0
+       ]
+      },
+      {
+       "line": 124,
+       "selected": [
+        0,
+        0
+       ]
+      },
+      {
+       "line": 126,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 240,
+     "end": 242,
+     "condition": "if defined (USE_HAL_DRIVER)",
+     "mode": "no-arm",
+     "reached": [
+      0,
+      1
+     ],
+     "arms": [
+      {
+       "line": 240,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 244,
+     "end": 246,
+     "condition": "ifdef __cplusplus",
+     "mode": "no-arm",
+     "reached": [
+      0,
+      1
+     ],
+     "arms": [
+      {
+       "line": 244,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "cmsis/device/system_stm32g4xx.h": {
+   "before": {
+    "physical": 104,
+    "effective": 14,
+    "sha256": "36304c07e9cee84064015ebd7ae517af6f466c466c1bbf5e342c57a296601db2"
+   },
+   "after": {
+    "physical": 99,
+    "effective": 8,
+    "sha256": "79c6c730ec74b1dacad17023455baba95877d5fc0ac92818ee3e9d5e5fda2e05"
+   },
+   "groups": [
+    {
+     "line": 30,
+     "end": 96,
+     "condition": "ifndef __SYSTEM_STM32G4XX_H",
+     "mode": "include-guard",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 30,
+       "selected": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "line": 33,
+     "end": 35,
+     "condition": "ifdef __cplusplus",
+     "mode": "no-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 33,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "line": 92,
+     "end": 94,
+     "condition": "ifdef __cplusplus",
+     "mode": "no-arm",
+     "reached": [
+      1,
+      1
+     ],
+     "arms": [
+      {
+       "line": 92,
+       "selected": [
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "startup_stm32g474xx.s": {
+   "before": {
+    "physical": 590,
+    "effective": 394,
+    "sha256": "60cbc83b0a02932442bd1c9dd0ef4961620d1f914a5de9d9c21303db4157a18e"
+   },
+   "after": {
+    "physical": 590,
+    "effective": 394,
+    "sha256": "60cbc83b0a02932442bd1c9dd0ef4961620d1f914a5de9d9c21303db4157a18e"
+   },
+   "groups": []
+  },
+  "system_stm32g4xx.c": {
+   "before": {
+    "physical": 285,
+    "effective": 60,
+    "sha256": "875f78f4a45764120e7626493e10a826cd936404c727131ffc15b4d18982b94c"
+   },
+   "after": {
+    "physical": 269,
+    "effective": 45,
+    "sha256": "f09a9eab7a5e8243367883fc4d272a1f0b2d5ae25875e3628afad5cc31628c36"
+   },
+   "groups": [
+    {
+     "line": 80,
+     "end": 82,
+     "condition": "if !defined (HSE_VALUE)",
+     "mode": "one-arm",
+     "reached": [
+      0,
+      1
+     ],
+     "arms": [
+      {
+       "line": 80,
+       "selected": [
+        0,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "line": 84,
+     "end": 86,
+     "condition": "if !defined (HSI_VALUE)",
+     "mode": "one-arm",
+     "reached": [
+      0,
+      1
+     ],
+     "arms": [
+      {
+       "line": 84,
+       "selected": [
+        0,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "line": 112,
+     "end": 127,
+     "condition": "if defined(USER_VECT_TAB_ADDRESS)",
+     "mode": "one-arm",
+     "reached": [
+      0,
+      1
+     ],
+     "arms": [
+      {
+       "line": 112,
+       "selected": [
+        0,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "line": 116,
+     "end": 126,
+     "condition": "if defined(VECT_TAB_SRAM)",
+     "mode": "one-arm",
+     "reached": [
+      0,
+      1
+     ],
+     "arms": [
+      {
+       "line": 116,
+       "selected": [
+        0,
+        0
+       ]
+      },
+      {
+       "line": 121,
+       "selected": [
+        0,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "line": 182,
+     "end": 184,
+     "condition": "if (__FPU_PRESENT == 1) && (__FPU_USED == 1)",
+     "mode": "one-arm",
+     "reached": [
+      0,
+      1
+     ],
+     "arms": [
+      {
+       "line": 182,
+       "selected": [
+        0,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "line": 187,
+     "end": 189,
+     "condition": "if defined(USER_VECT_TAB_ADDRESS)",
+     "mode": "one-arm",
+     "reached": [
+      0,
+      1
+     ],
+     "arms": [
+      {
+       "line": 187,
+       "selected": [
+        0,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

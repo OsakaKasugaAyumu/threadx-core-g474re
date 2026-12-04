@@ -18,7 +18,7 @@ py -3 -B .\demo_threadx\core\examples\build_g474re.py
 
 看到 `PASS` 后，按输出路径找 `demo_threadx_g474re.elf/.map/.hex/.bin`。默认 BIN **14,912 字节**，向量表在 `0x08000000`。编译命令不会烧板。如果找不到 GCC，可显式加 `--gcc "编译器完整路径"`。
 
-**源码从这里点进去：** [板级链接脚本](boards/nucleo-g474re/STM32G474RETX_FLASH.ld#L4-L9) → [复位汇编](boards/nucleo-g474re/startup_stm32g474xx.s#L61) → [SystemInit](boards/nucleo-g474re/system_stm32g4xx.c#L179) → [Demo](threadx_core/demo_threadx.c#L58) → [板级 tick](boards/nucleo-g474re/board_threadx.c#L19) 与 [PendSV](threadx_core/tx_thread_schedule.S#L120)。[随代码走一遍（中文）](https://osakakasugaayumu.github.io/threadx-core-g474re/demo_threadx/core/g474re-startup.html) · [无板执行同一个 ELF（Renode）](https://osakakasugaayumu.github.io/threadx-core-g474re/demo_threadx/core/build-flash.html#simulate)。
+**源码从这里点进去：** [板级链接脚本](boards/nucleo-g474re/pruned/STM32G474RETX_FLASH.ld#L4-L9) → [复位汇编](boards/nucleo-g474re/pruned/startup_stm32g474xx.s#L61) → [SystemInit](boards/nucleo-g474re/pruned/system_stm32g4xx.c#L167) → [Demo](threadx_core/demo_threadx.c#L58) → [板级 tick](boards/nucleo-g474re/pruned/board_threadx.c#L19) 与 [PendSV](threadx_core/tx_thread_schedule.S#L120)。[随代码走一遍（中文）](https://osakakasugaayumu.github.io/threadx-core-g474re/demo_threadx/core/g474re-startup.html) · [无板执行同一个 ELF（Renode）](https://osakakasugaayumu.github.io/threadx-core-g474re/demo_threadx/core/build-flash.html#simulate)。
 
 ## 选一条路线
 
@@ -43,7 +43,9 @@ py -3 -B .\demo_threadx\core\examples\build_g474re.py
 | 阅读范围 | 每套文件数 | 裁剪前有效行 | 裁剪后有效行 |
 | --- | ---: | ---: | ---: |
 | 单核内核 + Cortex-M4/GNU 端口 | 208 | 16,878 | **10,819** |
-| 全部阅读文件（另含 6 份 Demo／支撑、1 份项目配置） | 215 | 17,490 | **11,419** |
+| 原通用阅读清单（另含 6 份 Demo／支撑、1 份项目配置） | 215 | 17,490 | **11,419** |
+
+**按 G474RE 阅读：215 − 4 份通用启动 + 12 份板级文件 = 223 份，29,138 有效行。** 默认构建用 [`boards/nucleo-g474re/pruned/`](boards/nucleo-g474re/pruned/)；只看板级是 18,959 → 18,083 有效行。[逐文件裁前/裁后对照及镜像验证](https://osakakasugaayumu.github.io/threadx-core-g474re/reports/g474re-prune/index.html)。
 
 有效行不含空行和纯注释。目录里原 214 份文件的「81 已用 / 133 未直接用」是历史 Demo 的构建与链接结果，**不是**运行覆盖率，也不决定哪些文件被保留。
 

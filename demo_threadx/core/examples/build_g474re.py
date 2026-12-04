@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Windows tutorial: build the pinned NUCLEO-G474RE demo from threadx_core only.
-Default: only bundled board sources and the installed ST toolchain. Never programs a device.
+Default: pruned board sources, threadx_core and the installed ST toolchain. Never programs a device.
 """
 import argparse
 from concurrent.futures import ThreadPoolExecutor
@@ -25,6 +25,7 @@ PORTABLE_BIN = '07fd53b3a69a61442d3082700eaeb7ed62c705b2b751933ed58f9ebae60654ff
 C5_PREFIX_ID = 'b99efac0f869a9117f2d01909d5e4ead2e66ea1c4f65b05034b2afe75e52859c'
 PUBLIC_PREFIX = 'threadx-learn/src/v6.2.0/cortex-m4f/gnu/os'  # same 42-byte width
 COMPILER = '(GNU Tools for STM32 14.3.rel1.20251027-0700) 14.3.1 20250623'
+BOARD_DEFINES = ['-DSTM32G474xx', '-DUSER_VECT_TAB_ADDRESS']
 SKIP = {'cortexm4_crt0.s', 'cortexm4_vectors.S', 'tx_initialize_low_level.S'}
 
 def digest(data):
@@ -50,28 +51,41 @@ def find_gcc(arg):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--gcc', type=Path, help='arm-none-eabi-gcc.exe (default: ARM_GCC or PATH)')
-    ap.add_argument('--cube-root', type=Path, help='optional: compare against original external ST v2.0.0 project instead of bundled board inputs')
+    variant = ap.add_mutually_exclusive_group()
+    variant.add_argument('--original-board', action='store_true', help='compare against unpruned board inputs from this repository')
+    variant.add_argument('--cube-root', type=Path, help='instead use the original external ST v2.0.0 project (historical comparison)')
     ap.add_argument('--out', type=Path, help='new output folder (default: unique folder under build/)')
     ap.add_argument('--portable', action='store_true', help='always use public diagnostic file names')
     args = ap.parse_args()
     gcc = find_gcc(args.gcc)
     cube = args.cube_root.resolve(strict=True) if args.cube_root else None
-    core = ROOT / 'threadx_core'; glue = ROOT / 'boards/nucleo-g474re/board_threadx.c'
+    core = ROOT / 'threadx_core'
+    originals = ROOT / 'boards/nucleo-g474re'
+    board = originals if cube or args.original_board else originals/'pruned'
+    glue = board/'board_threadx.c'
     manifest = json.loads((ROOT / 'reports/core-c2/manifest.json').read_bytes())
     files = {f['name']: f['after']['sha256'] for f in manifest['files']}
     check(len(files) == 215 and {p.name for p in core.iterdir() if p.is_file()} == set(files), 'Wrong core file set')
     for name, expected in files.items():
         check(sha(core / name) == expected, 'Changed threadx_core input (including EOL): ' + name)
-    board = glue.parent
     if cube:
         for p, expected in LOCK.items():
             check(digest((cube / p).read_bytes().replace(b'\r\n', b'\n')) == expected, 'Wrong ST input: ' + str(p))
         start, system, link = (cube / p for p in (START, SYSTEM, LINK))
         includes = [cube/'Drivers/CMSIS/Include', cube/'Drivers/CMSIS/Device/ST/STM32G4xx/Include']
     else:
-        vendor = json.loads((board/'cmsis-lock.json').read_bytes())['files']
-        for name, meta in vendor.items():
-            check(sha(board/name) == meta['sha256'], 'Wrong CMSIS input: ' + name)
+        vendor = json.loads((originals/'cmsis-lock.json').read_bytes())['files']
+        if args.original_board:
+            for name, meta in vendor.items():
+                check(sha(board/name) == meta['sha256'], 'Wrong original CMSIS input: ' + name)
+        else:
+            prune = json.loads((ROOT/'reports/g474re-prune/manifest.json').read_bytes())
+            expected = {n for n in vendor if Path(n).suffix in ('.h', '.c', '.s')} | {'STM32G474RETX_FLASH.ld', 'board_threadx.c'}
+            check(set(prune['files']) == expected and prune['flags'] == CPU+CFLAGS+BOARD_DEFINES and
+                  prune['compiler'].endswith(COMPILER) and prune['autoconf_sha256'] == files['autoconf.h'],
+                  'Wrong G474RE prune profile')
+            for n in expected:
+                check(sha(board/n) == prune['files'][n]['after']['sha256'], 'Changed pruned board input: ' + n)
         start, system, link = (board / n for n in ('startup_stm32g474xx.s', 'system_stm32g4xx.c', 'STM32G474RETX_FLASH.ld'))
         includes = [board/'cmsis/core', board/'cmsis/device']
     print('Board:', board if not cube else cube, '| linker:', link, flush=True)
@@ -107,7 +121,7 @@ def main():
             flags = [*CPU, '-I', core, *CFLAGS, mapped] if p.suffix == '.c' else list(asm)
             if p.name == 'tx_misra.S': flags += ['-Xassembler', inc]
         else:
-            flags = [*CPU, *CFLAGS, '-DSTM32G474xx', '-DUSER_VECT_TAB_ADDRESS', '-I', core,
+            flags = [*CPU, *CFLAGS, *BOARD_DEFINES, '-I', core,
                      '-I', includes[0], '-I', includes[1], '-MMD', '-MF', obj / (p.name + '.d'), mapped]
         argv = [str(a) for a in [gcc, *flags, '-c', p, '-o', objfile(p)]]; cmd(*argv)
         return dict(directory=str(out), file=str(p), arguments=argv, output=str(objfile(p)))
